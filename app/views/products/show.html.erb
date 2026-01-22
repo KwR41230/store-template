@@ -1,0 +1,33 @@
+<p><%= link_to "Back", products_path %></p>
+
+<section class="product">
+  <%= image_tag @product.featured_image if @product.featured_image.attached? %>
+
+  <section class="product-info">
+    <% cache @product do %>
+      <h1><%= @product.name %></h1>
+      <%= @product.description %>
+      <h2><%= number_to_currency(@product.price) %></h2>
+    <% end %>
+
+    <%= render "inventory", product: @product %>
+
+    <div class="actions">
+      <%= form_with url: line_items_path, method: :post, local: true do |f| %>
+        <%= f.hidden_field :product_id, value: @product.id %>
+
+      <div class="quantity-input">
+        <%= f.label :quantity %>
+        <%= f.number_field :quantity, value: 1, min: 1, max: @product.inventory_count %>
+      </div>
+      <%= f.submit "Add to Cart" %>
+    <% end %>
+    </div>
+
+    <% if authenticated? %>
+      <%= link_to "Edit", edit_product_path(@product) %>
+      <%= button_to "Delete", @product, method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+    <% end %>
+  </section>
+</section>
+
