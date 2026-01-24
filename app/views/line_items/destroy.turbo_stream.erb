@@ -1,0 +1,14 @@
+<%# app/views/line_items/destroy.turbo_stream.erb %>
+<%= turbo_stream.replace "drawer-content" do %>
+  <div id="drawer-content">
+    <%= render "carts/cart_content", cart: @cart %>
+  </div>
+<% end %>
+
+<%= turbo_stream.replace "cart-nav-link", partial: "layouts/cart_link", locals: { cart: @cart } %>
+
+<%= turbo_stream.replace "cart_content" do %>
+  <div id="cart_content">
+    <%= render "carts/cart_content", cart: @cart %>
+  </div>
+<% end %>

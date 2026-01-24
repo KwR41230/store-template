@@ -1,0 +1,23 @@
+<footer class="site-footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <h3>Kevin's Store</h3>
+      <p>Premium gear for the modern adventurer.</p>
+      <p class="copyright">&copy; <%= Time.current.year %> All rights reserved.</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><%= link_to "Home", root_path %></li>
+        <li><%= link_to "Products", root_path(anchor: "products") %></li>
+        <% if authenticated? %>
+          <li><%= link_to "New Product", new_product_path, class: "admin-text" %></li>
+          <li><%= link_to "Logout", session_path, data: { turbo_method: :delete } %></li>
+        <% else %>
+          <li><%= link_to "Admin Login", new_session_path %></li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</footer>

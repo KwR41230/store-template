@@ -50,10 +50,10 @@ class CartsController < ApplicationController
 
   # DELETE /carts/1 or /carts/1.json
   def destroy
-    @cart.destroy!
+    @cart.line_items.destroy_all
 
     respond_to do |format|
-      format.html { redirect_to carts_path, notice: "Cart was successfully destroyed.", status: :see_other }
+      format.html { redirect_to cart_path(@cart), notice: "Your cart is now empty." }
       format.json { head :no_content }
     end
   end

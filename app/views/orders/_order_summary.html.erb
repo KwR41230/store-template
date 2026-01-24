@@ -1,0 +1,27 @@
+<div class="glass-panel order-summary" style="margin-bottom: 2rem;">
+  <h3 style="color: #fbbf24; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">Order Summary</h3>
+  
+  <div class="summary-items" style="max-height: 300px; overflow-y: auto;">
+    <% @cart.line_items.each do |item| %>
+      <div class="summary-item" style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+        <div class="summary-img" style="position: relative;">
+          <% if item.product.featured_image.attached? %>
+            <%= image_tag item.product.featured_image, style: "width: 50px; height: 50px; border-radius: 6px; object-fit: cover; border: 1px solid rgba(255,255,255,0.2);" %>
+          <% else %>
+             <div style="width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 6px;"></div>
+          <% end %>
+          <span class="summary-qty" style="position: absolute; top: -8px; right: -8px; background: #60a5fa; color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold;"><%= item.quantity %></span>
+        </div>
+        <div class="summary-info" style="flex: 1; display: flex; justify-content: space-between;">
+          <span class="name" style="color: #f1f5f9; font-weight: 500;"><%= item.product.name %></span>
+          <span class="price" style="color: #cbd5e1;"><%= number_to_currency(item.total_price) %></span>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  
+  <div class="summary-total" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem; margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+    <span style="color: #94a3b8; font-size: 1.1rem;">Total</span>
+    <span class="total-amount" style="color: #fbbf24; font-size: 1.5rem; font-weight: 800;"><%= number_to_currency(@cart.total_price) %></span>
+  </div>
+</div>

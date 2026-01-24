@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_22_200804) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_23_205158) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.text "body"
     t.datetime "created_at", null: false
@@ -55,13 +55,30 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_22_200804) do
   end
 
   create_table "line_items", force: :cascade do |t|
-    t.integer "cart_id", null: false
+    t.integer "cart_id"
     t.datetime "created_at", null: false
+    t.integer "order_id"
     t.integer "product_id", null: false
     t.integer "quantity", default: 1
     t.datetime "updated_at", null: false
     t.index ["cart_id"], name: "index_line_items_on_cart_id"
+    t.index ["order_id"], name: "index_line_items_on_order_id"
     t.index ["product_id"], name: "index_line_items_on_product_id"
+  end
+
+  create_table "orders", force: :cascade do |t|
+    t.string "address_line1"
+    t.string "address_line2"
+    t.string "city"
+    t.string "country"
+    t.datetime "created_at", null: false
+    t.string "email"
+    t.string "name"
+    t.string "postal_code"
+    t.string "state"
+    t.string "status", default: "pending"
+    t.string "stripe_payment_intent_id"
+    t.datetime "updated_at", null: false
   end
 
   create_table "products", force: :cascade do |t|
@@ -100,6 +117,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_22_200804) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "line_items", "carts"
+  add_foreign_key "line_items", "orders"
   add_foreign_key "line_items", "products"
   add_foreign_key "sessions", "users"
   add_foreign_key "subscribers", "products"

@@ -1,0 +1,5 @@
+<%# app/views/shared/_flash_toast.html.erb %>
+<div class="flash-toast flash-<%= type %>" data-controller="flash">
+  <%= message %>
+  <button class="flash-close" data-action="click->flash#close">&times;</button>
+</div>

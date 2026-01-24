@@ -1,0 +1,21 @@
+<%# app/views/line_items/create.turbo_stream.erb %>
+
+<%# 1. Update the Drawer Content with the new cart %>
+<%= turbo_stream.replace "drawer-content" do %>
+  <div id="drawer-content">
+    <%= render "carts/cart_content", cart: @cart %>
+  </div>
+<% end %>
+
+<%# 2. Update the Cart Count in the Header %>
+<%= turbo_stream.replace "cart-nav-link", partial: "layouts/cart_link", locals: { cart: @cart } %>
+
+<%# 3. Open the Drawer by dispatching the event %>
+<%= turbo_stream.append "cart-drawer" do %>
+  <script>document.dispatchEvent(new CustomEvent("open-cart"))</script>
+<% end %>
+
+<%# 4. Show Flash Message %>
+<%= turbo_stream.append "flash-container" do %>
+  <%= render "shared/flash_toast", type: "notice", message: flash[:notice] %>
+<% end %>

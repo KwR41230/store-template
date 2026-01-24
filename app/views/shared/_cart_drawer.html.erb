@@ -1,0 +1,18 @@
+<%# app/views/shared/_cart_drawer.html.erb %>
+<div id="cart-drawer" class="cart-drawer" data-controller="drawer">
+  <div class="drawer-backdrop" data-action="click->drawer#close"></div>
+  <div class="drawer-panel">
+    <div class="drawer-header">
+      <h2>Your Cart</h2>
+      <%# Close button link just removes the 'open' class via JS or we link to root %>
+      <button class="close-btn" data-action="click->drawer#close">&times;</button>
+    </div>
+    
+    <div id="drawer-content">
+       <%# We render the cart content here too! %>
+       <% if @cart %>
+         <%= render "carts/cart_content", cart: @cart %>
+       <% end %>
+    </div>
+  </div>
+</div>

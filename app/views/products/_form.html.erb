@@ -1,20 +1,48 @@
-<%= form_with model: product do |form| %>
-  <% if form.object.errors.any? %>
-    <p class="error"><%= form.object.errors.full_messages.first %></p>
+<div class="admin-form-container">
+
+  <%= form_with(model: product, class: "glass-form") do |form| %>
+    <% if product.errors.any? %>
+      <div class="error-messages">
+        <h2><%= pluralize(product.errors.count, "error") %> prohibited this product from being saved:</h2>
+        <ul>
+          <% product.errors.each do |error| %>
+            <li><%= error.full_message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= form.label :name, style: "display: block" %>
+      <%= form.text_field :name, class: "form_input" %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :description, style: "display: block" %>
+      <%= form.rich_text_area :description, class: "form-input trix-dark" %>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group half">
+        <%= form.label :price, style: "display: block" %>
+        <%= form.number_field :price, step: 0.01, class: "form-input" %>
+      </div>
+
+      <div class="form-group half">
+        <%= form.label :inventory_count, style: "display: block" %>
+        <%= form.number_field :inventory_count, class: "form-input" %>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :featured_image, style: "display: block" %>
+      <%= form.file_field :featured_image, class: "form-input file-input" %>
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit class: "submit-btn" %>
+    </div>
   <% end %>
 
-  <div>
-    <%= form.label :description, style: "display: block" %>
-    <%= form.rich_textarea :description %>
-    <%= form.file_field :featured_image, accept: "image/*" %>
-    <%= form.label :inventory_count, style: "display: block" %>
-    <%= form.number_field :inventory_count %>
-    <%= form.label :price %>
-    <%= form.number_field :price, step: 0.01 %>
-  </div>
-
-  <div>
-    <%= form.submit %>
-  </div>
-<% end %>
+</div>
 

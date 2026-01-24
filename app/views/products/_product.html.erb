@@ -1,0 +1,22 @@
+ <div class="product-card">
+     <%# Image Area - Checks if an image exists, otherwise shows a placeholder %>
+     <div class="product-image">
+       <%= link_to product do %>
+         <% if product.featured_image.attached? %>
+           <%= image_tag product.featured_image %>
+         <% else %>
+           <div class="placeholder-image">No Image</div>
+         <% end %>
+       <% end %>
+     </div>
+
+     <div class="product-info">
+       <h3 class="product-title">
+         <%= link_to product.name, product %>
+       </h3>
+
+       <p class="product-price"><%= number_to_currency(product.price) %></p>
+
+       <%= link_to "View Details", product, class: "view-btn" %>
+    </div>
+</div>

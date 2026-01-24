@@ -7,7 +7,7 @@ image: kwr41230/store_template
 # Deploy to these servers.
 servers:
   web:
-    - 192.168.0.1
+    - 10.14.1.20
   # job:
   #   hosts:
   #     - 192.168.0.1

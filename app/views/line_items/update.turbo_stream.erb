@@ -1,0 +1,14 @@
+<%# app/views/line_items/update.turbo_stream.erb %>
+
+<%# 1. Update the specific Line Item Total (Surgical update to preserve input focus) %>
+<%= turbo_stream.update "line_item_total_#{@line_item.id}" do %>
+  <%= number_to_currency(@line_item.total_price) %>
+<% end %>
+
+<%# 2. Update the Cart Grand Total %>
+<%= turbo_stream.update "cart_total" do %>
+  <%= number_to_currency(@line_item.cart.total_price) %>
+<% end %>
+
+<%# 3. Update the Cart Nav Link (Header Count) - Use update instead of replace to preserve focus %>
+<%= turbo_stream.update "cart-nav-link", partial: "layouts/cart_link", locals: { cart: @line_item.cart } %>

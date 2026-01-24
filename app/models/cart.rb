@@ -1,7 +1,7 @@
 class Cart < ApplicationRecord
   has_many :line_items, dependent: :destroy
 
-  def add_product(product, quantity_to_add =1)
+  def add_product(product, quantity_to_add = 1)
     current_item = line_items.find_by(product_id: product.id)
 
     if current_item

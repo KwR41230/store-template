@@ -27,23 +27,34 @@
   </head>
 
   <body>
-    <header class="header">
-      <div id="main-logo">Kevin's Store</div>
-    </header>
-    <nav>
-      <%= link_to "Home", root_path %>
-      <% if @cart && @cart.line_items.any? %>
-        <%=link_to "Cart (#{@cart.line_items.sum(:quantity)})", cart_path(@cart) %>
+    <header class="site-header">
+     <div class="header-content">
+       <%= link_to "Kevin's Store", root_path, id: "main-logo" %>
+
+       <nav class="main-nav">
+         <%= link_to "Home", root_path %>
+         <%= render "layouts/cart_link", cart: @cart %>
+
+         <% if authenticated? %>
+           <%= button_to "Log Out", session_path, method: :delete, class: "nav-btn" %>
+         <% end %>
+       </nav>
+     </div>
+   </header>
+    
+    <div id="flash-container" class="flash-container">
+      <% flash.each do |type, message| %>
+        <div class="flash-toast flash-<%= type %>" data-controller="flash">
+          <%= message %>
+          <button class="flash-close" data-action="click->flash#close">&times;</button>
+        </div>
       <% end %>
-      <%= link_to "Login", new_session_path unless authenticated? %> 
-      <%= button_to "Log Out", session_path, method: :delete if authenticated? %>
-    </nav>
+    </div>
+
     <main>
-      <div>
-        <div class="notice"><%= flash[:notice] %></div>
-        <div class="alert"><%= flash[:alert] %></div>
-      </div>
       <%= yield %>
     </main>
+    <%= render "shared/footer" %>
+    <%= render "shared/cart_drawer" unless controller_name == 'carts' && action_name == 'show' %>
   </body>
 </html>
