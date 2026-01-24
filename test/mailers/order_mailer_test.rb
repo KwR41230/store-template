@@ -2,10 +2,14 @@ require "test_helper"
 
 class OrderMailerTest < ActionMailer::TestCase
   test "confirmation" do
-    mail = OrderMailer.confirmation
-    assert_equal "Confirmation", mail.subject
-    assert_equal [ "to@example.org" ], mail.to
-    assert_equal [ "from@example.com" ], mail.from
-    assert_match "Hi", mail.body.encoded
+    order = orders(:one)
+    # Ensure the order has line items for the test
+    order.line_items.create(product: products(:one), quantity: 1)
+
+    mail = OrderMailer.with(order: order).confirmation
+
+    assert_equal "Kevin's Store Order Confirmation (##{order.id})", mail.subject
+    assert_equal [ order.email ], mail.to
+    assert_match order.name, mail.body.encoded
   end
 end

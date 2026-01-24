@@ -13,7 +13,9 @@
         <li><%= link_to "Home", root_path %></li>
         <li><%= link_to "All Products", root_path %></li>
         <%# Add dummy links or categories if we had them to fill space, for now keep it simple %>
-        <li><%= link_to "Your Cart", cart_path(@cart) %></li>
+        <% if @cart&.persisted? %>
+          <li><%= link_to "Your Cart", cart_path(@cart) %></li>
+        <% end %>
       </ul>
     </div>
 

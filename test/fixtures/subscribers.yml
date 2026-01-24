@@ -1,10 +1,10 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 david:
-  product: tshirt
+  product: one
   email: david@example.org
 
 chris:
-  product: tshirt
+  product: one
   email: chris@example.org
 

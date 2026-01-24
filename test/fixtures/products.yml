@@ -1,6 +1,9 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+one:
+  name: Product One
+  price: 9.99
+  inventory_count: 10
 
-tshirt:
-  name: T-Shirt
-  inventory_count: 15
-
+two:
+  name: Product Two
+  price: 19.99
+  inventory_count: 20

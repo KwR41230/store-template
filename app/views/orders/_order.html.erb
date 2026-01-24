@@ -11,7 +11,12 @@
 
   <div>
     <strong>Address:</strong>
-    <%= order.address %>
+    <%= order.address_line1 %>
+    <% if order.address_line2.present? %>
+      <br><%= order.address_line2 %>
+    <% end %>
+    <br><%= order.city %>, <%= order.state %> <%= order.postal_code %>
+    <br><%= order.country %>
   </div>
 
   <div>

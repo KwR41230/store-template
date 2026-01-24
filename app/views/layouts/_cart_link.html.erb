@@ -1,4 +1,8 @@
 <%# app/views/layouts/_cart_link.html.erb %>
 <div id="cart-nav-link" style="display: contents;">
-  <%= link_to "Cart (#{cart&.line_items&.sum(:quantity) || 0})", cart ? cart_path(cart) : root_path %>
+  <% if cart && cart.persisted? %>
+    <%= link_to "Cart (#{cart.line_items.sum(:quantity)})", cart_path(cart) %>
+  <% else %>
+    <span title="Your cart is empty" style="cursor: help;">Cart (0)</span>
+  <% end %>
 </div>

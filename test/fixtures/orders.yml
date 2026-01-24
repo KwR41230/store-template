@@ -1,15 +1,23 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  name: MyString
-  email: MyString
-  address: MyText
-  status: MyString
-  stripe_payment_intent_id: MyString
+  name: Kevin One
+  email: kevin1@example.com
+  address_line1: 123 Main St
+  city: Seattle
+  state: WA
+  postal_code: 98101
+  country: USA
+  status: pending
+  stripe_payment_intent_id: pi_12345
 
 two:
-  name: MyString
-  email: MyString
-  address: MyText
-  status: MyString
-  stripe_payment_intent_id: MyString
+  name: Kevin Two
+  email: kevin2@example.com
+  address_line1: 456 Pine Rd
+  city: Portland
+  state: OR
+  postal_code: 97204
+  country: USA
+  status: pending
+  stripe_payment_intent_id: pi_67890

@@ -11,13 +11,14 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should get new" do
+    post line_items_url, params: { product_id: products(:one).id }
     get new_order_url
     assert_response :success
   end
 
   test "should create order" do
     assert_difference("Order.count") do
-      post orders_url, params: { order: { address: @order.address, email: @order.email, name: @order.name, status: @order.status, stripe_payment_intent_id: @order.stripe_payment_intent_id } }
+      post orders_url, params: { order: { address_line1: @order.address_line1, city: @order.city, country: @order.country, email: @order.email, name: @order.name, postal_code: @order.postal_code, state: @order.state, status: @order.status, stripe_payment_intent_id: @order.stripe_payment_intent_id } }
     end
 
     assert_redirected_to order_url(Order.last)
@@ -34,7 +35,7 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update order" do
-    patch order_url(@order), params: { order: { address: @order.address, email: @order.email, name: @order.name, status: @order.status, stripe_payment_intent_id: @order.stripe_payment_intent_id } }
+    patch order_url(@order), params: { order: { address_line1: @order.address_line1, city: @order.city, country: @order.country, email: @order.email, name: @order.name, postal_code: @order.postal_code, state: @order.state, status: @order.status, stripe_payment_intent_id: @order.stripe_payment_intent_id } }
     assert_redirected_to order_url(@order)
   end
 
