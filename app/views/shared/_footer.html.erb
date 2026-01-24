@@ -1,23 +1,47 @@
 <footer class="site-footer">
   <div class="footer-content">
+    <%# Column 1: Brand & Mission %>
     <div class="footer-brand">
       <h3>Kevin's Store</h3>
-      <p>Premium gear for the modern adventurer.</p>
-      <p class="copyright">&copy; <%= Time.current.year %> All rights reserved.</p>
+      <p>Premium gear for the modern adventurer. <br>Forged in the wild, built for the journey.</p>
     </div>
 
+    <%# Column 2: Shop Navigation %>
     <div class="footer-links">
-      <h4>Quick Links</h4>
+      <h4>Shop</h4>
       <ul>
         <li><%= link_to "Home", root_path %></li>
-        <li><%= link_to "Products", root_path(anchor: "products") %></li>
+        <li><%= link_to "All Products", root_path %></li>
+        <%# Add dummy links or categories if we had them to fill space, for now keep it simple %>
+        <li><%= link_to "Your Cart", cart_path(@cart) %></li>
+      </ul>
+    </div>
+
+    <%# Column 3: Company & Support %>
+    <div class="footer-links">
+      <h4>Company</h4>
+      <ul>
+        <li><%= link_to "About Us", about_path %></li>
+        <li><%= link_to "Contact", contact_path %></li>
+        
         <% if authenticated? %>
-          <li><%= link_to "New Product", new_product_path, class: "admin-text" %></li>
+          <li style="margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.5rem;">
+            <%= link_to "+ New Product", new_product_path, class: "admin-text" %>
+          </li>
           <li><%= link_to "Logout", session_path, data: { turbo_method: :delete } %></li>
         <% else %>
-          <li><%= link_to "Admin Login", new_session_path %></li>
+          <li style="margin-top: 1rem;">
+            <%= link_to "Admin Access", new_session_path, style: "opacity: 0.5; font-size: 0.8rem;" %>
+          </li>
         <% end %>
       </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-bottom-container">
+      <span>&copy; <%= Time.current.year %> Kevin's Store. All rights reserved.</span>
+      <span>Designed & Powered by <%= link_to "Falcon Labs", "https://www.falconlabs.tech", target: "_blank", class: "falcon-link" %></span>
     </div>
   </div>
 </footer>

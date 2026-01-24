@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  get "about", to: "pages#about"
+  get "contact", to: "pages#contact"
+  post "contact", to: "pages#send_contact"
   resources :orders
   resources :line_items
   resources :carts

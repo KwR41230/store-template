@@ -33,6 +33,7 @@ class OrdersController < ApplicationController
 
     respond_to do |format|
       if @order.save
+        OrderMailer.with(order: @order).confirmation.deliver_later
         Cart.destroy(session[:cart_id])
         session[:cart_id] = nil
         

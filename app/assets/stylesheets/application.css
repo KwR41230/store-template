@@ -107,6 +107,34 @@ main {
   font-weight: bold;
 }
 
+.footer-bottom {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.footer-bottom-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.falcon-link {
+  color: #94a3b8;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.2s;
+}
+
+.falcon-link:hover {
+  color: #fbbf24;
+}
+
 /* Modern Header Layout */
 .site-header {
   position: sticky;
@@ -982,6 +1010,87 @@ trix-toolbar .trix-button {
   height: 50px;
 }
 
-#drawer-content .qty-input {
-  width: 40px;
+/* Static Pages (About/Contact) */
+.static-page-container {
+  max-width: 1000px;
+  margin: 4rem auto;
+  padding: 0 1rem;
+}
+
+.about-panel {
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.about-header {
+  text-align: center;
+}
+
+.about-header h1 {
+  font-size: 3.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin: 0;
+  background: linear-gradient(135deg, #f1f5f9 0%, #fbbf24 50%, #f1f5f9 100%);
+  background-size: 400% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 10s ease infinite;
+}
+
+.subtitle {
+  color: #fbbf24;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-top: 0.5rem;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.feature-img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.about-text {
+  color: #cbd5e1;
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+.about-text p {
+  margin-bottom: 1.5rem;
+}
+
+.highlight {
+  color: white;
+}
+
+.about-footer {
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 2rem;
+}
+
+.about-footer p {
+  font-style: italic;
+  color: #94a3b8;
+}
+
+@media (max-width: 768px) {
+  .about-content {
+    grid-template-columns: 1fr; /* Stack on mobile */
+    gap: 2rem;
+  }
 }

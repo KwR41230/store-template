@@ -1,0 +1,40 @@
+<%# app/views/pages/about.html.erb %>
+
+<div class="static-page-container">
+  <div class="glass-panel about-panel">
+    
+    <div class="about-header">
+      <h1>Our Story</h1>
+      <p class="subtitle">Forged in the Wild</p>
+    </div>
+
+    <div class="about-content">
+      <%# Left Column: Image %>
+      <div class="about-image">
+        <%= image_tag "smokey-forest.jpg", class: "feature-img" %>
+      </div>
+
+      <%# Right Column: Text %>
+      <div class="about-text">
+        <p>
+          Founded in the heart of the Pacific Northwest, <strong class="highlight">Kevin's Store</strong> began with a simple mission: to provide high-quality gear that stands up to the elements without sacrificing style.
+        </p>
+        <p>
+ 
+        </p>
+        <p>
+          Whether you're hitting the trail for a weekend hike or prepping for a deep-woods expedition, we're here to gear you up for the journey ahead.
+        </p>
+      </div>
+    </div>
+
+    <div class="about-footer">
+      <p>"Adventure is not an option—it's a requirement."</p>
+    </div>
+
+  </div>
+
+  <div class="back-link-container">
+    <%= link_to "← Back to Store", root_path, class: "back-link" %>
+  </div>
+</div>

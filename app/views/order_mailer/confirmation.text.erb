@@ -1,0 +1,32 @@
+Kevin's Store Order Confirmation
+================================================
+
+Hello <%= @order.name %>,
+
+Thank you for gearing up with us! We've received your order and are currently preparing your gear for the trail.
+
+ORDER SUMMARY
+-------------
+Order Number: #<%= @order.id %>
+Date: <%= @order.created_at.strftime("%b %d, %Y") %>
+
+ITEMS:
+<% @line_items.each do |item| %>
+- <%= item.product.name %> x<%= item.quantity %>: <%= number_to_currency(item.total_price) %>
+<% end %>
+
+GRAND TOTAL: <%= number_to_currency(@line_items.sum(&:total_price)) %>
+
+SHIPPING TO:
+------------
+<%= @order.name %>
+<%= @order.address_line1 %>
+<%= @order.address_line2 if @order.address_line2.present? %>
+<%= @order.city %>, <%= @order.state %> <%= @order.postal_code %>
+<%= @order.country %>
+
+We'll send you another update once your package has been dispatched.
+
+------------------------------------------------
+Kevin's Store
+"The wilderness is calling, and we must go."

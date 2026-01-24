@@ -1,0 +1,65 @@
+<%# app/views/pages/contact.html.erb %>
+
+<div class="static-page-container">
+  <div class="glass-panel about-panel">
+    
+    <div class="about-header">
+      <h1>Get in Touch</h1>
+      <p class="subtitle">We'd Love to Hear From You</p>
+    </div>
+
+    <div class="about-content">
+      <%# Left Column: Contact Info %>
+      <div class="about-text">
+        <p>
+          Have a question about your order, or just want to swap trail stories? 
+          Drop us a line below. We check our messages after every expedition.
+        </p>
+
+        <div style="margin-top: 2rem;">
+          <h3 style="color: #fbbf24; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem;">Direct Lines</h3>
+          <p>
+            <strong>Email:</strong><br>
+            <a href="mailto:hello@kevinsstore.com" class="falcon-link">hello@kevinsstore.com</a>
+          </p>
+          <p>
+            <strong>HQ Location:</strong><br>
+            123 Evergreen Terrace<br>
+            Cascadia, WA 98000
+          </p>
+        </div>
+      </div>
+
+      <%# Right Column: Contact Form %>
+      <div class="contact-form-wrapper">
+        <%= form_with url: contact_path, method: :post, local: true, class: "glass-form", style: "padding: 0; background: none; box-shadow: none; border: none;" do |form| %>
+          <div class="form-group">
+            <%= form.label :name %>
+            <%= form.text_field :name, class: "form-input", placeholder: "Your Name", required: true %>
+          </div>
+
+          <div class="form-group">
+            <%= form.label :email %>
+            <%= form.email_field :email, class: "form-input", placeholder: "you@example.com", required: true %>
+          </div>
+
+          <div class="form-group">
+            <%= form.label :message %>
+            <%= form.text_area :message, rows: 5, class: "form-input", placeholder: "How can we help?", required: true %>
+          </div>
+
+          <%= form.button "Send Message", class: "submit-btn" %>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="about-footer">
+      <p>"The wilderness holds answers to questions we have not yet learned to ask."</p>
+    </div>
+
+  </div>
+
+  <div class="back-link-container">
+    <%= link_to "← Back to Store", root_path, class: "back-link" %>
+  </div>
+</div>
