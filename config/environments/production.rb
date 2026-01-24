@@ -61,7 +61,7 @@ Rails.application.configure do
   config.action_mailer.default_url_options = { host: "example.com" }
 
   # Use Mailersend as the delivery method
-  config.action_mailer.delivery_method = :mailersend_delivery_method
+  config.action_mailer.delivery_method = :mailersend
 
 
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
