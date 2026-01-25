@@ -1,8 +1,15 @@
 <% content_for :title, "Checkout" %>
 
-<div class="checkout-wrapper" style="max-width: 600px; margin: 0 auto;">
-  <%= render "order_summary" %>
-  <%= render "form", order: @order %>
+<div class="checkout-grid">
+  <%# Left Column: Summary %>
+  <div class="checkout-sidebar">
+    <%= render "order_summary" %>
+  </div>
+
+  <%# Right Column: Form %>
+  <div class="checkout-main">
+    <%= render "form", order: @order %>
+  </div>
 </div>
 
 <div class="back-link-container">

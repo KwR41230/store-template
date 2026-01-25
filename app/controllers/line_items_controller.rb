@@ -24,17 +24,16 @@ class LineItemsController < ApplicationController
   # POST /line_items or /line_items.json
   def create
     product = Product.find(params[:product_id])
-    quantity = params[:quantity].to_i
-    quantity = 1 if quantity <= 0
-
-    @line_item = @cart.add_product(product, quantity)
+    @line_item = @cart.add_product(product)
 
     respond_to do |format|
       if @line_item.save
-        format.html { redirect_to @cart, notice: "Added to cart!" }
-        format.turbo_stream { flash.now[:notice] = "Added to cart!" }
+        format.turbo_stream { flash.now[:notice] = "Item added to cart" }
+        format.html { redirect_to @line_item.cart, notice: "Item added to cart" }
+        format.json { render :show, status: :created, location: @line_item }
       else
         format.html { render :new, status: :unprocessable_entity }
+        format.json { render json: @line_item.errors, status: :unprocessable_entity }
       end
     end
   end
